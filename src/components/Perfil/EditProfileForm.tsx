@@ -9,6 +9,7 @@ import type {
 } from "../../types/usuario";
 
 import LocationPicker from "../auth/LocationPicker";
+import FormField from "../ui/FormField";
 
 
 
@@ -136,199 +137,62 @@ function EditProfileForm({
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-                <div>
-
-                    <label
-                        htmlFor="nombre"
-                        className="block text-sm font-medium text-stone-700"
-                    >
-                        Nombre
-                    </label>
-
-                    <input
-                        id="nombre"
-                        type="text"
-                        value={nombre}
-                        onChange={(event) =>
-                            setNombre(event.target.value)
-                        }
-                        required
-                        className="
-                            mt-1
-                            w-full
-                            rounded-sm
-                            border
-                            border-stone-300
-                            bg-stone-50
-                            px-3
-                            py-2
-                        "
-                    />
-
-                </div>
-
-
-                <div>
-
-                    <label
-                        htmlFor="apellido"
-                        className="block text-sm font-medium text-stone-700"
-                    >
-                        Apellido
-                    </label>
-
-                    <input
-                        id="apellido"
-                        type="text"
-                        value={apellido}
-                        onChange={(event) =>
-                            setApellido(event.target.value)
-                        }
-                        required
-                        className="
-                            mt-1
-                            w-full
-                            rounded-sm
-                            border
-                            border-stone-300
-                            bg-stone-50
-                            px-3
-                            py-2
-                        "
-                    />
-
-                </div>
-
-            </div>
-
-
-            <div>
-
-                <label
-                    htmlFor="mail"
-                    className="block text-sm font-medium text-stone-700"
-                >
-                    Mail
-                </label>
-
-                <input
-                    id="mail"
-                    type="email"
-                    value={mail}
-                    onChange={(event) =>
-                        setMail(event.target.value)
-                    }
+                <FormField
+                    id="nombre"
+                    label="Nombre"
+                    value={nombre}
+                    onChange={setNombre}
                     required
-                    className="
-                        mt-1
-                        w-full
-                        rounded-sm
-                        border
-                        border-stone-300
-                        bg-stone-50
-                        px-3
-                        py-2
-                    "
                 />
 
-            </div>
-
-
-            <div>
-
-                <label
-                    htmlFor="telefono"
-                    className="block text-sm font-medium text-stone-700"
-                >
-                    Teléfono
-                </label>
-
-                <input
-                    id="telefono"
-                    type="tel"
-                    value={telefono}
-                    onChange={(event) =>
-                        setTelefono(event.target.value)
-                    }
+                <FormField
+                    id="apellido"
+                    label="Apellido"
+                    value={apellido}
+                    onChange={setApellido}
                     required
-                    className="
-                        mt-1
-                        w-full
-                        rounded-sm
-                        border
-                        border-stone-300
-                        bg-stone-50
-                        px-3
-                        py-2
-                    "
                 />
 
             </div>
 
 
-            <div>
-
-                <label
-                    htmlFor="direccion"
-                    className="block text-sm font-medium text-stone-700"
-                >
-                    Dirección
-                </label>
-
-                <input
-                    id="direccion"
-                    type="text"
-                    value={direccion}
-                    onChange={(event) =>
-                        setDireccion(event.target.value)
-                    }
-                    required
-                    className="
-                        mt-1
-                        w-full
-                        rounded-sm
-                        border
-                        border-stone-300
-                        bg-stone-50
-                        px-3
-                        py-2
-                    "
-                />
-
-            </div>
+            <FormField
+                id="mail"
+                label="Mail"
+                type="email"
+                value={mail}
+                onChange={setMail}
+                required
+            />
 
 
-            <div>
+            <FormField
+                id="telefono"
+                label="Teléfono"
+                type="tel"
+                value={telefono}
+                onChange={setTelefono}
+                required
+            />
 
-                <label
-                    htmlFor="foto"
-                    className="block text-sm font-medium text-stone-700"
-                >
-                    Foto
-                </label>
 
-                <input
-                    id="foto"
-                    type="url"
-                    value={foto}
-                    onChange={(event) =>
-                        setFoto(event.target.value)
-                    }
-                    placeholder="URL de la imagen"
-                    className="
-                        mt-1
-                        w-full
-                        rounded-sm
-                        border
-                        border-stone-300
-                        bg-stone-50
-                        px-3
-                        py-2
-                    "
-                />
+            <FormField
+                id="direccion"
+                label="Dirección"
+                value={direccion}
+                onChange={setDireccion}
+                required
+            />
 
-            </div>
 
+            <FormField
+                id="foto"
+                label="Foto"
+                type="url"
+                value={foto}
+                onChange={setFoto}
+                placeholder="URL de la imagen"
+            />
 
             <div>
 

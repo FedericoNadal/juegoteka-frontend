@@ -115,13 +115,16 @@ function GameCatalog() {
 
     const juegosFiltrados = juegos.filter((juego) => {
 
+         // El catálogo solo ofrece juegos activos.
+    const estaActivo = juego.estado === "activo";
+
         const yaLoTengo = misJuegosIds.includes(juego._id);
 
         const coincideBusqueda = juego.titulo
             .toLowerCase()
             .includes(busqueda.trim().toLowerCase());
 
-        return !yaLoTengo && coincideBusqueda;
+        return estaActivo &&!yaLoTengo && coincideBusqueda;
 
     });
 
@@ -187,9 +190,11 @@ function GameCatalog() {
                             <GameCard
                                 titulo={juego.titulo}
                                 imagen={juego.imagen}
-                                jugadores={`${juego.cantJugadoresMin}-${juego.cantJugadoresMax}`}
-                                duracion={`${juego.tiempoEstimado} min`}
-                            />
+
+                            // jugadores={`${juego.cantJugadoresMin}-${juego.cantJugadoresMax}`} */>
+                            //   duracion={`${juego.tiempoEstimado} min`}
+                            ></GameCard>
+
                             <button
                                 type="button"
                                 onClick={() => navigate(`/juegos/${juego._id}`)}

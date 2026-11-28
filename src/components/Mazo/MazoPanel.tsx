@@ -8,7 +8,8 @@ import {
     eliminarMensaje
 } from "../../services/mensajeService";
 
-
+import { obtenerJugadores, obtenerJuegotekas } from "../../services/usuarioService";
+import type { Usuario } from "../../types/usuario";
 import type { Mensaje } from "../../types/mensaje";
 import Spinner from "../ui/Spinner";
 
@@ -22,9 +23,11 @@ function MazoPanel({ onResponder }: MazoPanelProps) {
     const [mensajes, setMensajes] = useState<Mensaje[]>([]);
     const [indiceActual, setIndiceActual] = useState(0);
     const [cargandoMensajes, setCargandoMensajes] = useState(true);
+    const [usuarios, setUsuarios] = useState<Usuario[]>([]);
 
-    useEffect(() => {
-    async function cargarMensajes() {
+
+  useEffect(() => {
+    async function cargarDatos() {
         if (!usuario || !token) {
             setCargandoMensajes(false);
             return;
@@ -38,10 +41,22 @@ function MazoPanel({ onResponder }: MazoPanelProps) {
         } finally {
             setCargandoMensajes(false);
         }
+
+        try {
+            const [jugadores, juegotekas] = await Promise.all([
+                obtenerJugadores(token),
+                obtenerJuegotekas(token)
+            ]);
+
+            setUsuarios([...jugadores, ...juegotekas]);
+        } catch (error) {
+            console.error("No se pudieron cargar los usuarios:", error);
+        }
     }
 
-    cargarMensajes();
+    cargarDatos();
 }, [usuario, token]);
+
 
     function siguienteMensaje() {
         if (mensajes.length === 0) return;
@@ -64,19 +79,34 @@ function MazoPanel({ onResponder }: MazoPanelProps) {
         }
     }
 
-    async function confirmarDesafioActual(idEncuentro: string) {
-        if (!token || !usuario) return;
-        const mensajeActual = mensajes[indiceActual];
-        if (!mensajeActual) return;
-        try {
-            await confirmarParticipacion(idEncuentro, usuario.id, token);
-            await eliminarMensajeActual(mensajeActual._id);
-        } catch (error) {
-            console.error("No se pudo confirmar la participación:", error);
-        }
+ async function confirmarDesafioActual(idEncuentro: string) {
+    if (!token || !usuario) return;
+
+    const mensajeActual = mensajes[indiceActual];
+    if (!mensajeActual) return;
+
+    try {
+        await confirmarParticipacion(idEncuentro, usuario.id, token);
+        await eliminarMensajeActual(mensajeActual._id);
+
+        alert("¡Desafío aceptado! Ya estás participando del encuentro.");
+    } catch (error) {
+        console.error("No se pudo confirmar la participación:", error);
+
+        alert(
+            "No se pudo aceptar el desafío.\n\n" +
+            "Recordá que tenés que estar inscripto en la jornada correspondiente."
+        );
     }
+}
 
+   /* const remitente = usuarios.find(
+    (u) => u.id === mensajes[indiceActual]?.remitente
+);*/
 
+const remitenteNombre = usuarios.find(
+    (u) => u.id === mensajes[indiceActual]?.remitente
+)?.userName || "Remitente desconocido";
     ///////////////////////////////////////////////////
 if (cargandoMensajes) {
     return (
@@ -92,11 +122,12 @@ if (cargandoMensajes) {
         {mensajes.length > 0 && (
             <div className="flex justify-center">
                 <MessageCard
-                    mensaje={mensajes[indiceActual]}
-                    onDelete={eliminarMensajeActual}
-                    onConfirm={confirmarDesafioActual}
-                    onResponder={onResponder}
-                />
+    mensaje={mensajes[indiceActual]}
+    remitenteNombre={remitenteNombre}
+    onDelete={eliminarMensajeActual}
+    onConfirm={confirmarDesafioActual}
+    onResponder={onResponder}
+/>
             </div>
         )}
 

@@ -156,3 +156,67 @@ export async function eliminarJuego(
 
     return data;
 }
+/**
+ * Crea un nuevo juego en el catálogo compartido.
+ *
+ * La imagen debe estar previamente subida a Cloudinary.
+ * El backend determina el estado inicial del juego.
+ * Solo juegotekas y administradores pueden realizar esta operación.
+ */
+export async function crearJuego(
+    datos: Omit<Juego, "_id" | "estado">,
+    token: string
+): Promise<Juego> {
+
+    const response = await fetch(
+        `${API_URL}/juegos/create`,
+        {
+            method: "POST",
+            headers: getHeaders(token),
+            body: JSON.stringify(datos)
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || "No se pudo crear el juego"
+        );
+    }
+
+    return data;
+}
+
+/**
+ * Actualiza los datos de un juego existente.
+ *
+ * La imagen debe ser la URL actual o una nueva URL de Cloudinary.
+ * El backend controla que el juego exista, esté activo
+ * y que el usuario tenga permisos de administrador.
+ */
+export async function actualizarJuego(
+    idJuego: string,
+    datos: Omit<Juego, "_id" | "estado">,
+    token: string
+): Promise<Juego> {
+
+    const response = await fetch(
+        `${API_URL}/juegos/update/${idJuego}`,
+        {
+            method: "PUT",
+            headers: getHeaders(token),
+            body: JSON.stringify(datos)
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || "No se pudo actualizar el juego"
+        );
+    }
+
+    return data;
+}

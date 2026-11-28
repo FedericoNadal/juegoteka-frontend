@@ -6,7 +6,7 @@ import Container from "../../components/ui/Container";
 import MyGamesPanel from "../../components/Perfil/MyGamesPanel";
 import MyJornadasPanel from "../../components/Perfil/MyJornadasPanel";
 import MessageEditor from "../../components/Perfil/MessageEditor";
-import JornadaOffCanvas from "../../components/Mapa/JornadaOffCanvas";
+import JornadaOffCanvas from "../../components/Jornadas/JornadaOffCanvas";
 import JornadaForm from "../../components/Perfil/JornadaForm";
 import MapPanel from "../../components/Perfil/MapPanel";
 import MazoPanel from "../../components/Mazo/MazoPanel";
@@ -17,6 +17,10 @@ import Spinner from "../../components/ui/Spinner";
 
 import type { JuegosUsuario } from "../../types/usuario";
 import type { Jornada } from "../../types/jornada";
+
+import GameUploader from "../../components/Juegos/GameUploader";
+import Button from "../../components/ui/Button";
+import type { Juego } from "../../types/juego";
 
 function Estudio() {
 
@@ -53,6 +57,15 @@ function Estudio() {
     const editorRef = useRef<HTMLDivElement>(null);
 
 
+    // Controla la visibilidad del formulario de creación de juegos.
+const [mostrarGameUploader, setMostrarGameUploader] = useState(false);
+
+// Incorpora el juego recién creado al catálogo compartido.
+// No modifica la colección personal del usuario: son conceptos distintos.
+function handleJuegoCreado(juego: Juego) {
+    console.log("Juego incorporado al catálogo:", juego);
+    setMostrarGameUploader(false);
+}
 
     function responderMensaje(idRemitente: string) {
         setDestinatarioId(idRemitente);
@@ -168,8 +181,29 @@ function Estudio() {
 
 
 
-                    <MyGamesPanel juegos={juegos} />
 
+{/* Permite a juegotekas y administradores incorporar juegos al catálogo común. */}
+{(usuario.rol === "juegoteka" || usuario.rol === "administrador") && (
+    <section className="flex flex-col gap-4">
+
+        <Button
+            onClick={() => setMostrarGameUploader(!mostrarGameUploader)}
+        >
+            {mostrarGameUploader
+                ? "Cancelar creación"
+                : "Incorporar un juego al catálogo"}
+        </Button>
+
+        {mostrarGameUploader && (
+            <GameUploader
+                onCreated={handleJuegoCreado}
+                onCancel={() => setMostrarGameUploader(false)}
+            />
+        )}
+
+    </section>
+)}
+<MyGamesPanel juegos={juegos} />
 
 
 

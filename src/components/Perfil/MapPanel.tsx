@@ -31,7 +31,7 @@ function MapPanel({ onVerJornadas }: MapPanelProps) {
         p-5 font-title text-xl
     "
             >
-                <span> 🌎 JuegoteKas </span>
+                <span> 🌎 Juegotekas </span>
 
                 <span>
                     {abierto ? "⌃" : ""}

@@ -66,18 +66,25 @@ export default function AuthOffcanvas({
 
     const navigate = useNavigate();
 
-    // Redirige a Estudio solo cuando el usuario ACABA de loguearse con el
-    // off-canvas abierto. Una recarga con sesión restaurada no dispara esto,
-    // porque ahí el off-canvas está cerrado.
+
+    // Redirige según el rol cuando el usuario acaba de iniciar sesión.
+    // Una sesión restaurada al recargar la página no dispara este efecto.
     const estabaAutenticado = useRef(isAuthenticated);
 
     useEffect(() => {
         if (isAuthenticated && !estabaAutenticado.current && isOpen) {
             onClose();
-            navigate("/estudio");
+
+            if (usuario?.rol === "administrador") {
+                navigate("/admin");
+            } else {
+                navigate("/estudio");
+            }
         }
+
         estabaAutenticado.current = isAuthenticated;
-    }, [isAuthenticated, isOpen, onClose, navigate]);
+    }, [isAuthenticated, isOpen, onClose, navigate, usuario]);
+
 
     const [view, setView] =
         useState<"login" | "register">("login");
@@ -365,6 +372,7 @@ export default function AuthOffcanvas({
                                     onClick={() => {
                                         logout();
                                         onClose();
+                                        navigate("/");
                                     }}
                                 >
                                     Cerrar sesión
