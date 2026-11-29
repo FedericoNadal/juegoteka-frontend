@@ -4,17 +4,31 @@ import Panel from "../../components/ui/Panel";
 import SectionTitle from "../../components/ui/SectionTitle";
 import GameCatalog from "../../components/Juegos/GameCatalog";
 import { useAuth } from "../../hooks/useAuth";
-import { useNavigate, useOutletContext } from "react-router-dom";
+import {useOutletContext } from "react-router-dom";
 import Button from "../../components/ui/Button";
+
+import { useState } from "react";
+import type { Juego } from "../../types/juego";
+import GameUploader from "../../components/Juegos/GameUploader";
+
+
+
 
 
 function Home() {
-    const { isAuthenticated } = useAuth();
-    const navigate = useNavigate();
+    const { usuario, isAuthenticated } = useAuth();
     const { abrirAuth } = useOutletContext<{
         abrirAuth: () => void;
     }>();
 
+ const [mostrarGameUploader, setMostrarGameUploader] = useState(false);
+const [actualizarCatalogo, setActualizarCatalogo] = useState(0);
+
+// Al crear un juego, cerramos el formulario y actualizamos el catálogo.
+function handleJuegoCreado(_juego: Juego) {
+    setMostrarGameUploader(false);
+    setActualizarCatalogo(actual => actual + 1);
+}
     return (
 
         <main>
@@ -48,20 +62,33 @@ function Home() {
                     Juegos
                 </SectionTitle>
 
+                {usuario?.rol === "juegoteka" && (
+                    <section className="mb-6 flex flex-col gap-4">
+
+                        <Button
+                            onClick={() => setMostrarGameUploader(!mostrarGameUploader)}
+                        >
+                            {mostrarGameUploader
+                                ? "Cancelar creación"
+                                : "Incorporar un juego al catálogo"}
+                        </Button>
+
+                        {mostrarGameUploader && (
+                            <GameUploader
+                                onCreated={handleJuegoCreado}
+                                onCancel={() => setMostrarGameUploader(false)}
+                            />
+                        )}
+
+                    </section>
+                )}
+
                 <div id="catalogo-juegos">
-                    <GameCatalog />
+                    <GameCatalog key={actualizarCatalogo} />
                 </div>
 
             </Panel>
 
-
-            {isAuthenticated && (
-                <div className="mt-6 flex justify-center">
-                    <Button onClick={() => navigate("/estudio")}>
-                         Volver a mi estudio
-                    </Button>
-                </div>
-            )}
         </main>
 
     );

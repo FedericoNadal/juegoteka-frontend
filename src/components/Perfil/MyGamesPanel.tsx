@@ -98,7 +98,7 @@ function MyGamesPanel({ juegos }: MyGamesProps) {
 
                 {misJuegos.length === 0 ? (
 
-                    <p className="text-sm leading-relaxed text-stone-700">
+                    <p className="text-sm leading-relaxed  bg-amber-50/50 text-stone-900 p-2">
                         Todavía no tenés juegos. Explorá el catálogo
                         y sumá los que quieras con el botón APRENDER.
                         Si sos una juegoteka, necesitás al menos uno

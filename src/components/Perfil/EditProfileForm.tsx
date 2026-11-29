@@ -1,6 +1,5 @@
-import {
-    useState
-} from "react";
+import { useState} from "react";
+import ImageUploader from "../ui/ImageUploader";
 
 import type {
     Ubicacion,
@@ -14,17 +13,13 @@ import FormField from "../ui/FormField";
 
 
 interface EditProfileFormProps {
-
     usuario: Usuario;
-
     onSave(
-        datos: UpdateUsuarioData
+        datos: UpdateUsuarioData,
+        foto: File | null
     ): Promise<void>;
-
     onCancel(): void;
-
     loading?: boolean;
-
     error?: string | null;
 }
 
@@ -39,26 +34,19 @@ function EditProfileForm({
 }: EditProfileFormProps) {
 
 
-    const [nombre, setNombre] =
-        useState(usuario.nombre);
+    const [nombre, setNombre] =  useState(usuario.nombre);
 
-    const [apellido, setApellido] =
-        useState(usuario.apellido);
+    const [apellido, setApellido] = useState(usuario.apellido);
 
-    const [mail, setMail] =
-        useState(usuario.mail);
+    const [mail, setMail] = useState(usuario.mail);
 
-    const [telefono, setTelefono] =
-        useState(usuario.telefono);
+    const [telefono, setTelefono] =  useState(usuario.telefono);
 
-    const [direccion, setDireccion] =
-        useState(usuario.direccion);
+    const [direccion, setDireccion] =  useState(usuario.direccion);
 
-    const [foto, setFoto] =
-        useState(usuario.foto ?? "");
+    const [foto, setFoto] = useState<File | null>(null);
 
-    const [aboutMe, setAboutMe] =
-        useState(usuario.aboutMe ?? "");
+    const [aboutMe, setAboutMe] =  useState(usuario.aboutMe ?? "");
 
     const [ubicacion, setUbicacion] =
         useState<Ubicacion | undefined>(
@@ -80,11 +68,7 @@ function EditProfileForm({
             telefono,
             direccion,
 
-            ...(foto.trim()
-                ? { foto: foto.trim() }
-                : {}),
-
-            ...(aboutMe.trim()
+           ...(aboutMe.trim()
                 ? { aboutMe: aboutMe.trim() }
                 : {}),
 
@@ -94,7 +78,7 @@ function EditProfileForm({
         };
 
 
-        await onSave(datos);
+        await onSave(datos, foto);
     }
 
 
@@ -185,15 +169,11 @@ function EditProfileForm({
             />
 
 
-            <FormField
-                id="foto"
-                label="Foto"
-                type="url"
-                value={foto}
-                onChange={setFoto}
-                placeholder="URL de la imagen"
+           <ImageUploader
+             imagenActual={usuario.foto}
+              onChange={setFoto}
+             disabled={loading}
             />
-
             <div>
 
                 <label

@@ -18,9 +18,9 @@ import Spinner from "../../components/ui/Spinner";
 import type { JuegosUsuario } from "../../types/usuario";
 import type { Jornada } from "../../types/jornada";
 
-import GameUploader from "../../components/Juegos/GameUploader";
-import Button from "../../components/ui/Button";
-import type { Juego } from "../../types/juego";
+import { enviarMensaje } from "../../services/mensajeService";
+import { obtenerContenidoPrimeraCarta } from "../../components/Perfil/PrimeraCarta";
+
 
 function Estudio() {
 
@@ -52,20 +52,13 @@ function Estudio() {
     const location = useLocation();
     const navigate = useNavigate();
 
+    const primeraCartaEnviada = useRef(false);
+
     const [destinatarioId, setDestinatarioId] =
         useState<string | undefined>(location.state?.destinatarioId);
     const editorRef = useRef<HTMLDivElement>(null);
 
 
-    // Controla la visibilidad del formulario de creación de juegos.
-const [mostrarGameUploader, setMostrarGameUploader] = useState(false);
-
-// Incorpora el juego recién creado al catálogo compartido.
-// No modifica la colección personal del usuario: son conceptos distintos.
-function handleJuegoCreado(juego: Juego) {
-    console.log("Juego incorporado al catálogo:", juego);
-    setMostrarGameUploader(false);
-}
 
     function responderMensaje(idRemitente: string) {
         setDestinatarioId(idRemitente);
@@ -125,7 +118,35 @@ function handleJuegoCreado(juego: Juego) {
 
     }, [token]);
 
+// Envía una carta de bienvenida cuando el usuario ingresa por primera vez.
+useEffect(() => {
+    if (
+        !location.state?.primerIngreso ||
+        !usuario ||
+        !token ||
+        primeraCartaEnviada.current
+    ) {
+        return;
+    }
 
+    // Evita que el efecto vuelva a enviar la carta.
+    primeraCartaEnviada.current = true;
+
+    // Consumimos el estado de navegación.
+    navigate(location.pathname, {
+        replace: true,
+        state: null
+    });
+
+    enviarMensaje({
+        remitente: usuario.id,
+        destinatario: usuario.id,
+        contenido: obtenerContenidoPrimeraCarta(usuario.nombre)
+    }, token).catch((error) => {
+        console.error("No se pudo enviar la primera carta:", error);
+    });
+
+}, [location, navigate, usuario, token]);
 
     if (cargandoSesion) {
         return (
@@ -138,6 +159,9 @@ function handleJuegoCreado(juego: Juego) {
     if (!isAuthenticated || !usuario) {
         return null;
     }
+
+
+
 
 
     return (
@@ -179,30 +203,6 @@ function handleJuegoCreado(juego: Juego) {
                         />
                     </div>
 
-
-
-
-{/* Permite a juegotekas y administradores incorporar juegos al catálogo común. */}
-{(usuario.rol === "juegoteka" || usuario.rol === "administrador") && (
-    <section className="flex flex-col gap-4">
-
-        <Button
-            onClick={() => setMostrarGameUploader(!mostrarGameUploader)}
-        >
-            {mostrarGameUploader
-                ? "Cancelar creación"
-                : "Incorporar un juego al catálogo"}
-        </Button>
-
-        {mostrarGameUploader && (
-            <GameUploader
-                onCreated={handleJuegoCreado}
-                onCancel={() => setMostrarGameUploader(false)}
-            />
-        )}
-
-    </section>
-)}
 <MyGamesPanel juegos={juegos} />
 
 

@@ -46,7 +46,7 @@ function MessageCard({
     const imagenCarta =
         mensaje.imagen?.trim() ||
         fotoRemitente ||
-        "https://placehold.co/400x260/292524/fbbf24?text=Juegoteka";
+        "https://placehold.co/400x260/292524/fbbf24?text=JueGoTeKas";
 
     const fechaMensaje = new Date(mensaje.createdAt);
 

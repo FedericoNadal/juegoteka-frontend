@@ -1,16 +1,11 @@
 import { useState, type FormEvent } from "react";
 
 import Button from "../ui/Button";
-import LocationPicker from "./LocationPicker";
 import FormField from "../ui/FormField";
 
 import type {
     RegisterData
 } from "../../types/auth";
-
-import type {
-    Ubicacion
-} from "../../types/usuario";
 
 interface RegisterFormProps {
     isLoading?: boolean;
@@ -27,43 +22,25 @@ export default function RegisterForm({
     onRegister,
 }: RegisterFormProps) {
 
-    const [userName, setUserName] =
-        useState("");
+    const [userName, setUserName] = useState("");
 
-    const [pass, setPass] =
-        useState("");
+    const [pass, setPass] =  useState("");
 
-    const [confirmPass, setConfirmPass] =
-        useState("");
+    const [confirmPass, setConfirmPass] =  useState("");
 
-    const [rol, setRol] =
-        useState<"jugador" | "juegoteka">(
-            "jugador"
-        );
+    const [rol, setRol] = useState<"jugador" | "juegoteka">("jugador" );
 
-    const [nombre, setNombre] =
-        useState("");
+    const [nombre, setNombre] =  useState("");
 
-    const [apellido, setApellido] =
-        useState("");
+    const [apellido, setApellido] =  useState("");
 
-    const [mail, setMail] =
-        useState("");
+    const [mail, setMail] = useState("");
 
-    const [telefono, setTelefono] =
-        useState("");
+    const [telefono, setTelefono] =  useState("");
 
-    const [direccion, setDireccion] =
-        useState("");
+    const [direccion, setDireccion] = useState("");
 
-    const [foto, setFoto] =
-        useState("");
-
-    const [ubicacion, setUbicacion] =
-        useState<Ubicacion | undefined>();
-
-    const [formError, setFormError] =
-        useState<string | null>(null);
+    const [formError, setFormError] = useState<string | null>(null);
 
 
     async function handleSubmit(
@@ -83,15 +60,6 @@ export default function RegisterForm({
             return;
         }
 
-        if (!ubicacion) {
-
-            setFormError(
-                "Seleccioná una ubicación en el mapa."
-            );
-
-            return;
-        }
-
         const data: RegisterData = {
 
             userName,
@@ -103,13 +71,7 @@ export default function RegisterForm({
 
             mail,
             telefono,
-            direccion,
-
-            ubicacion,
-
-            ...(foto.trim()
-                ? { foto: foto.trim() }
-                : {})
+            direccion
         };
 
         await onRegister(data);
@@ -151,11 +113,59 @@ export default function RegisterForm({
 
             </div>
 
+            <div>
+
+                <label
+                    htmlFor="registerRol"
+                    className="
+                        mb-2
+                        block
+                        text-sm
+                        font-medium
+                        text-stone-700
+                    "
+                >
+                    Tipo de cuenta
+                </label>
+
+                <select
+                    id="registerRol"
+                    value={rol}
+                    onChange={(e) =>
+                        setRol(
+                            e.target.value as
+                            "jugador" |
+                            "juegoteka"
+                        )
+                    }
+                    className="
+                        w-full
+                        rounded-md
+                        border
+                        border-amber-700/40
+                        bg-amber-50
+                        px-3
+                        py-2
+                        outline-none
+                        focus:border-amber-700
+                    "
+                >
+                    <option value="jugador">
+                        Jugador
+                    </option>
+
+                    <option value="juegoteka">
+                        Juegoteka
+                    </option>
+
+                </select>
+
+            </div>
 
 
             <FormField
                 id="registerUserName"
-                label="Usuario"
+                label="Nombre de Usuario"
                 value={userName}
                 onChange={setUserName}
                 autoComplete="username"
@@ -241,55 +251,6 @@ export default function RegisterForm({
             </div>
 
 
-            <div>
-
-                <label
-                    htmlFor="registerRol"
-                    className="
-                        mb-2
-                        block
-                        text-sm
-                        font-medium
-                        text-stone-700
-                    "
-                >
-                    Tipo de cuenta
-                </label>
-
-                <select
-                    id="registerRol"
-                    value={rol}
-                    onChange={(e) =>
-                        setRol(
-                            e.target.value as
-                            "jugador" |
-                            "juegoteka"
-                        )
-                    }
-                    className="
-                        w-full
-                        rounded-md
-                        border
-                        border-amber-700/40
-                        bg-amber-50
-                        px-3
-                        py-2
-                        outline-none
-                        focus:border-amber-700
-                    "
-                >
-                    <option value="jugador">
-                        Jugador
-                    </option>
-
-                    <option value="juegoteka">
-                        Juegoteka
-                    </option>
-
-                </select>
-
-            </div>
-
 
             <div className="
                 grid
@@ -314,53 +275,36 @@ export default function RegisterForm({
                     required
                 />
 
-
-
             </div>
 
 
             <FormField
-    id="registerMail"
-    label="Email"
-    type="email"
-    value={mail}
-    onChange={setMail}
-    autoComplete="email"
-    required
-/>
-
-           <FormField
-    id="registerTelefono"
-    label="Teléfono"
-    type="tel"
-    value={telefono}
-    onChange={setTelefono}
-    required
-/>
+                id="registerMail"
+                label="Email"
+                type="email"
+                value={mail}
+                onChange={setMail}
+                autoComplete="email"
+                required
+            />
 
 
             <FormField
-    id="registerDireccion"
-    label="Dirección"
-    value={direccion}
-    onChange={setDireccion}
-    required
-/>
+                id="registerTelefono"
+                label="Teléfono"
+                type="tel"
+                value={telefono}
+                onChange={setTelefono}
+                required
+            />
 
 
-           <FormField
-    id="registerFoto"
-    label="Foto (opcional)"
-    type="url"
-    value={foto}
-    onChange={setFoto}
-    placeholder="https://..."
-/>
-
-
-            <LocationPicker
-                value={ubicacion}
-                onChange={setUbicacion}
+            <FormField
+                id="registerDireccion"
+                label="Dirección"
+                value={direccion}
+                onChange={setDireccion}
+                required
             />
 
 

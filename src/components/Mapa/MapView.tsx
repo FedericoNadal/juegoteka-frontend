@@ -172,36 +172,36 @@ function MapView({ onVerJornadas }: MapViewProps) {
 
     useEffect(() => {
 
-    if (!token) {
-        return;
-    }
-    const tokenActual = token;
-    async function cargarJuegotekas() {
-        try {
-            const datosJuegotekas = await obtenerJuegotekas(tokenActual);
-            setJuegotekas(datosJuegotekas);
-        } catch (error) {
-            console.error("Error al cargar juegotekas del mapa:", error);
-            setError("No se pudieron cargar las juegotekas.");
-        }finally {
-        setCargandoJuegotekas(false);
-    }
-    }
-
-    async function cargarJornadas() {
-        try {
-            const datosJornadas = await obtenerJornadas();
-            setJornadas(datosJornadas);
-        } catch (error) {
-            console.error("Error al cargar jornadas del mapa:", error);
-            setError("No se pudieron cargar las jornadas.");
+        if (!token) {
+            return;
         }
-    }
+        const tokenActual = token;
+        async function cargarJuegotekas() {
+            try {
+                const datosJuegotekas = await obtenerJuegotekas(tokenActual);
+                setJuegotekas(datosJuegotekas);
+            } catch (error) {
+                console.error("Error al cargar juegotekas del mapa:", error);
+                setError("No se pudieron cargar las juegotekas.");
+            } finally {
+                setCargandoJuegotekas(false);
+            }
+        }
 
-    cargarJuegotekas();
-    cargarJornadas();
+        async function cargarJornadas() {
+            try {
+                const datosJornadas = await obtenerJornadas();
+                setJornadas(datosJornadas);
+            } catch (error) {
+                console.error("Error al cargar jornadas del mapa:", error);
+                setError("No se pudieron cargar las jornadas.");
+            }
+        }
 
-}, [token]);
+        cargarJuegotekas();
+        cargarJornadas();
+
+    }, [token]);
 
     return (
 
@@ -230,17 +230,17 @@ function MapView({ onVerJornadas }: MapViewProps) {
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
 
             />
-{cargandoJuegotekas && (
-    <div className="
+            {cargandoJuegotekas && (
+                <div className="
         absolute inset-0 z-[1000]
         flex items-center justify-center
         pointer-events-none
     ">
-        <div className="rounded-lg bg-transparent px-5 py-3 shadow-lg">
-            <Spinner size="lg" label="" />
-        </div>
-    </div>
-)}
+                    <div className="rounded-lg bg-transparent px-5 py-3 shadow-lg">
+                        <Spinner size="lg" label="" />
+                    </div>
+                </div>
+            )}
 
             {juegotekas.map((juegoteka) => {
 
@@ -259,10 +259,12 @@ function MapView({ onVerJornadas }: MapViewProps) {
                 ];
 
                 // Jornadas activas de esta juegoteka puntual
+                // Jornadas futuras y activas de esta juegoteka puntual.
                 const jornadasDeJuegoteka = jornadas.filter(
                     (jornada) =>
-                        String(jornada.Juegoteka.id) ===
-                        String(juegoteka.id)
+                        String(jornada.Juegoteka.id) === String(juegoteka.id) &&
+                        jornada.estado === "activo" &&
+                        new Date(jornada.fechaHora).getTime() >= Date.now()
                 );
 
                 return (

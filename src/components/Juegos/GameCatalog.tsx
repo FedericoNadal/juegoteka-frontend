@@ -11,7 +11,7 @@ import Spinner from "../ui/Spinner";
 
 function GameCatalog() {
 
-    const { token, isAuthenticated } = useAuth();
+   const { token, isAuthenticated, usuario } = useAuth();
 
     const [juegos, setJuegos] = useState<Juego[]>([]);
 
@@ -38,7 +38,7 @@ function GameCatalog() {
 
                 let idsMisJuegos: string[] = [];
 
-                if (isAuthenticated && token) {
+                if (isAuthenticated && token && usuario?.rol !== "administrador") {
 
                     const misJuegos = await obtenerMisJuegos(token);
 
@@ -116,7 +116,7 @@ function GameCatalog() {
     const juegosFiltrados = juegos.filter((juego) => {
 
          // El catálogo solo ofrece juegos activos.
-    const estaActivo = juego.estado === "activo";
+        const estaActivo = juego.estado === "activo";
 
         const yaLoTengo = misJuegosIds.includes(juego._id);
 

@@ -1,4 +1,5 @@
 import Button from "../ui/Button";
+import { useNavigate} from "react-router-dom";
 
 /**
  * Hero
@@ -13,6 +14,8 @@ import Button from "../ui/Button";
  * sin modificar la organización del componente.
  */
 
+
+
 interface HeroProps {
   isAuthenticated: boolean;
   onLoginClick: () => void;
@@ -25,6 +28,7 @@ interface HeroProps {
  * puntos de entrada hacia la autenticación y el catálogo.
  */
 function Hero({ isAuthenticated, onLoginClick }: HeroProps) {
+   const navigate = useNavigate();
   return (
     <section
       className="
@@ -77,7 +81,13 @@ function Hero({ isAuthenticated, onLoginClick }: HeroProps) {
             Iniciar sesión / Crear cuenta
           </Button>
         )}
-
+ {isAuthenticated && (
+                <div className="mt-6 flex justify-center">
+                    <Button onClick={() => navigate("/estudio")}>
+                        Volver a mi estudio
+                    </Button>
+                </div>
+            )}
         <Button
           onClick={() => {
             document
