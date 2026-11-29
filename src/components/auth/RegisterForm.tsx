@@ -1,15 +1,11 @@
 import { useState, type FormEvent } from "react";
 
 import Button from "../ui/Button";
-import LocationPicker from "./LocationPicker";
+import FormField from "../ui/FormField";
 
 import type {
     RegisterData
 } from "../../types/auth";
-
-import type {
-    Ubicacion
-} from "../../types/usuario";
 
 interface RegisterFormProps {
     isLoading?: boolean;
@@ -26,43 +22,25 @@ export default function RegisterForm({
     onRegister,
 }: RegisterFormProps) {
 
-    const [userName, setUserName] =
-        useState("");
+    const [userName, setUserName] = useState("");
 
-    const [pass, setPass] =
-        useState("");
+    const [pass, setPass] =  useState("");
 
-    const [confirmPass, setConfirmPass] =
-        useState("");
+    const [confirmPass, setConfirmPass] =  useState("");
 
-    const [rol, setRol] =
-        useState<"jugador" | "juegoteka">(
-            "jugador"
-        );
+    const [rol, setRol] = useState<"jugador" | "juegoteka">("jugador" );
 
-    const [nombre, setNombre] =
-        useState("");
+    const [nombre, setNombre] =  useState("");
 
-    const [apellido, setApellido] =
-        useState("");
+    const [apellido, setApellido] =  useState("");
 
-    const [mail, setMail] =
-        useState("");
+    const [mail, setMail] = useState("");
 
-    const [telefono, setTelefono] =
-        useState("");
+    const [telefono, setTelefono] =  useState("");
 
-    const [direccion, setDireccion] =
-        useState("");
+    const [direccion, setDireccion] = useState("");
 
-    const [foto, setFoto] =
-        useState("");
-
-    const [ubicacion, setUbicacion] =
-        useState<Ubicacion | undefined>();
-
-    const [formError, setFormError] =
-        useState<string | null>(null);
+    const [formError, setFormError] = useState<string | null>(null);
 
 
     async function handleSubmit(
@@ -82,15 +60,6 @@ export default function RegisterForm({
             return;
         }
 
-        if (!ubicacion) {
-
-            setFormError(
-                "Seleccioná una ubicación en el mapa."
-            );
-
-            return;
-        }
-
         const data: RegisterData = {
 
             userName,
@@ -102,13 +71,7 @@ export default function RegisterForm({
 
             mail,
             telefono,
-            direccion,
-
-            ubicacion,
-
-            ...(foto.trim()
-                ? { foto: foto.trim() }
-                : {})
+            direccion
         };
 
         await onRegister(data);
@@ -150,11 +113,10 @@ export default function RegisterForm({
 
             </div>
 
-
             <div>
 
                 <label
-                    htmlFor="registerUserName"
+                    htmlFor="registerRol"
                     className="
                         mb-2
                         block
@@ -163,30 +125,52 @@ export default function RegisterForm({
                         text-stone-700
                     "
                 >
-                    Usuario
+                    Tipo de cuenta
                 </label>
 
-                <input
-                    id="registerUserName"
-                    autoComplete="username"
-                    required
-                    value={userName}
+                <select
+                    id="registerRol"
+                    value={rol}
                     onChange={(e) =>
-                        setUserName(e.target.value)
+                        setRol(
+                            e.target.value as
+                            "jugador" |
+                            "juegoteka"
+                        )
                     }
                     className="
                         w-full
-                        border-b-2
+                        rounded-md
+                        border
                         border-amber-700/40
-                        bg-transparent
-                        px-1
+                        bg-amber-50
+                        px-3
                         py-2
                         outline-none
                         focus:border-amber-700
                     "
-                />
+                >
+                    <option value="jugador">
+                        Jugador
+                    </option>
+
+                    <option value="juegoteka">
+                        Juegoteka
+                    </option>
+
+                </select>
 
             </div>
+
+
+            <FormField
+                id="registerUserName"
+                label="Nombre de Usuario"
+                value={userName}
+                onChange={setUserName}
+                autoComplete="username"
+                required
+            />
 
 
             <div>
@@ -267,55 +251,6 @@ export default function RegisterForm({
             </div>
 
 
-            <div>
-
-                <label
-                    htmlFor="registerRol"
-                    className="
-                        mb-2
-                        block
-                        text-sm
-                        font-medium
-                        text-stone-700
-                    "
-                >
-                    Tipo de cuenta
-                </label>
-
-                <select
-                    id="registerRol"
-                    value={rol}
-                    onChange={(e) =>
-                        setRol(
-                            e.target.value as
-                            "jugador" |
-                            "juegoteka"
-                        )
-                    }
-                    className="
-                        w-full
-                        rounded-md
-                        border
-                        border-amber-700/40
-                        bg-amber-50
-                        px-3
-                        py-2
-                        outline-none
-                        focus:border-amber-700
-                    "
-                >
-                    <option value="jugador">
-                        Jugador
-                    </option>
-
-                    <option value="juegoteka">
-                        Juegoteka
-                    </option>
-
-                </select>
-
-            </div>
-
 
             <div className="
                 grid
@@ -324,237 +259,52 @@ export default function RegisterForm({
                 sm:grid-cols-2
             ">
 
-                <div>
-
-                    <label
-                        htmlFor="registerNombre"
-                        className="
-                            mb-2
-                            block
-                            text-sm
-                            font-medium
-                            text-stone-700
-                        "
-                    >
-                        Nombre
-                    </label>
-
-                    <input
-                        id="registerNombre"
-                        required
-                        value={nombre}
-                        onChange={(e) =>
-                            setNombre(e.target.value)
-                        }
-                        className="
-                            w-full
-                            border-b-2
-                            border-amber-700/40
-                            bg-transparent
-                            px-1
-                            py-2
-                            outline-none
-                            focus:border-amber-700
-                        "
-                    />
-
-                </div>
-
-
-                <div>
-
-                    <label
-                        htmlFor="registerApellido"
-                        className="
-                            mb-2
-                            block
-                            text-sm
-                            font-medium
-                            text-stone-700
-                        "
-                    >
-                        Apellido
-                    </label>
-
-                    <input
-                        id="registerApellido"
-                        required
-                        value={apellido}
-                        onChange={(e) =>
-                            setApellido(e.target.value)
-                        }
-                        className="
-                            w-full
-                            border-b-2
-                            border-amber-700/40
-                            bg-transparent
-                            px-1
-                            py-2
-                            outline-none
-                            focus:border-amber-700
-                        "
-                    />
-
-                </div>
-
-            </div>
-
-
-            <div>
-
-                <label
-                    htmlFor="registerMail"
-                    className="
-                        mb-2
-                        block
-                        text-sm
-                        font-medium
-                        text-stone-700
-                    "
-                >
-                    Email
-                </label>
-
-                <input
-                    id="registerMail"
-                    type="email"
-                    autoComplete="email"
+                <FormField
+                    id="registerNombre"
+                    label="Nombre"
+                    value={nombre}
+                    onChange={setNombre}
                     required
-                    value={mail}
-                    onChange={(e) =>
-                        setMail(e.target.value)
-                    }
-                    className="
-                        w-full
-                        border-b-2
-                        border-amber-700/40
-                        bg-transparent
-                        px-1
-                        py-2
-                        outline-none
-                        focus:border-amber-700
-                    "
                 />
 
-            </div>
-
-
-            <div>
-
-                <label
-                    htmlFor="registerTelefono"
-                    className="
-                        mb-2
-                        block
-                        text-sm
-                        font-medium
-                        text-stone-700
-                    "
-                >
-                    Teléfono
-                </label>
-
-                <input
-                    id="registerTelefono"
-                    type="tel"
+                <FormField
+                    id="registerApellido"
+                    label="Apellido"
+                    value={apellido}
+                    onChange={setApellido}
                     required
-                    value={telefono}
-                    onChange={(e) =>
-                        setTelefono(e.target.value)
-                    }
-                    className="
-                        w-full
-                        border-b-2
-                        border-amber-700/40
-                        bg-transparent
-                        px-1
-                        py-2
-                        outline-none
-                        focus:border-amber-700
-                    "
                 />
 
             </div>
 
 
-            <div>
-
-                <label
-                    htmlFor="registerDireccion"
-                    className="
-                        mb-2
-                        block
-                        text-sm
-                        font-medium
-                        text-stone-700
-                    "
-                >
-                    Dirección
-                </label>
-
-                <input
-                    id="registerDireccion"
-                    required
-                    value={direccion}
-                    onChange={(e) =>
-                        setDireccion(e.target.value)
-                    }
-                    className="
-                        w-full
-                        border-b-2
-                        border-amber-700/40
-                        bg-transparent
-                        px-1
-                        py-2
-                        outline-none
-                        focus:border-amber-700
-                    "
-                />
-
-            </div>
+            <FormField
+                id="registerMail"
+                label="Email"
+                type="email"
+                value={mail}
+                onChange={setMail}
+                autoComplete="email"
+                required
+            />
 
 
-            <div>
-
-                <label
-                    htmlFor="registerFoto"
-                    className="
-                        mb-2
-                        block
-                        text-sm
-                        font-medium
-                        text-stone-700
-                    "
-                >
-                    Foto (opcional)
-                </label>
-
-                <input
-                    id="registerFoto"
-                    type="url"
-                    value={foto}
-                    onChange={(e) =>
-                        setFoto(e.target.value)
-                    }
-                    placeholder="https://..."
-                    className="
-                        w-full
-                        border-b-2
-                        border-amber-700/40
-                        bg-transparent
-                        px-1
-                        py-2
-                        outline-none
-                        focus:border-amber-700
-                    "
-                />
-
-            </div>
+            <FormField
+                id="registerTelefono"
+                label="Teléfono"
+                type="tel"
+                value={telefono}
+                onChange={setTelefono}
+                required
+            />
 
 
-            <LocationPicker
-                value={ubicacion}
-                onChange={setUbicacion}
+            <FormField
+                id="registerDireccion"
+                label="Dirección"
+                value={direccion}
+                onChange={setDireccion}
+                required
             />
 
 

@@ -1,6 +1,5 @@
 import type {
-    Usuario,
-    Ubicacion
+    Usuario
 } from "./usuario";
 
 export interface LoginCredentials {
@@ -25,12 +24,7 @@ export interface RegisterData {
     nombre: string;
     apellido: string;
 
-    foto?: string;
-
-    direccion: string;
-    telefono: string;
     mail: string;
-
-    ubicacion: Ubicacion;
+    telefono: string;
+    direccion: string;
 }
-

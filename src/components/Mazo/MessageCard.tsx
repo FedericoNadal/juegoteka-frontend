@@ -3,6 +3,7 @@ import type { Mensaje } from "../../types/mensaje";
 
 interface MessageCardProps {
     mensaje: Mensaje;
+    remitenteNombre: string;
     onDelete: (idMensaje: string) => void;
     onConfirm: (idEncuentro: string) => void;
     onResponder: (idRemitente: string) => void;
@@ -10,13 +11,11 @@ interface MessageCardProps {
 
 function MessageCard({
     mensaje,
+    remitenteNombre,
     onDelete,
     onConfirm,
     onResponder
 }: MessageCardProps) {
-
-    // Un desafío confirmable trae "referencia" (el id del encuentro).
-    // Las notificaciones de cancelación usan el mismo tipo pero no la traen.
     const esDesafioConfirmable =
         mensaje.tipo === "notificacionEncuentro" && !!mensaje.referencia;
 
@@ -27,84 +26,158 @@ function MessageCard({
         }
 
         if (mensaje.tipo === "general") {
-            // Manejamos id si remitente viene populado como un objeto o si es una cadena directa
-            const idRemitente = typeof mensaje.remitente === "object" 
-                ? (mensaje.remitente as any)._id || (mensaje.remitente as any).id 
+            const idRemitente = typeof mensaje.remitente === "object"
+                ? (mensaje.remitente as any)._id || (mensaje.remitente as any).id
                 : mensaje.remitente;
-                
+
             if (idRemitente) {
                 onResponder(idRemitente);
             }
             return;
         }
 
-        // Tipo no contemplado todavía (ej: futuro "jornada").
         console.warn(`Tipo de mensaje sin acción definida: ${mensaje.tipo}`);
     }
 
-    // Resolvemos la imagen con jerarquía de prioridades:
-    // 1. URL explícita adjunta al mensaje
-    // 2. Foto o avatar del remitente (si viene populado desde el backend)
-    // 3. Placeholder estético por defecto
-    const fotoRemitente = typeof mensaje.remitente === "object" 
-        ? ((mensaje.remitente as any).fotoUrl || (mensaje.remitente as any).avatar) 
+    const fotoRemitente = typeof mensaje.remitente === "object"
+        ? ((mensaje.remitente as any).fotoUrl || (mensaje.remitente as any).avatar)
         : null;
 
-    const imagenCarta = 
-        mensaje.imagen?.trim() || 
-        fotoRemitente || 
-        "https://placehold.co/400x200/d97706/fff?text=Juegoteka";
+    const imagenCarta =
+        mensaje.imagen?.trim() ||
+        fotoRemitente ||
+        "https://placehold.co/400x260/292524/fbbf24?text=JueGoTeKas";
+
+    const fechaMensaje = new Date(mensaje.createdAt);
+
+    const fechaFormateada = fechaMensaje.toLocaleString("es-AR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    const etiquetaTipo = esDesafioConfirmable
+        ? "Desafío"
+        : mensaje.tipo === "general"
+            ? "mensaje"
+            : mensaje.tipo;
 
     return (
         <article
             className="
                 w-80
                 rounded-2xl
-                bg-stone-100
+                bg-gradient-to-b from-zinc-900 via-stone-900 to-zinc-950
+                p-2
                 border-2
-                border-amber-800
-                p-5
-                shadow-lg
+                border-amber-500/80
+                shadow-[0_12px_28px_-6px_rgba(0,0,0,0.75),0_0_0_1px_rgba(245,158,11,0.25)]
                 flex
                 flex-col
                 justify-between
+                select-none
             "
         >
-            <div>
-                {/* Ilustración o foto superior de la carta */}
-                <div className="h-40 w-full rounded-lg bg-amber-100 mb-4 overflow-hidden border border-amber-900/20 shadow-inner">
-                    <img 
-                        src={imagenCarta} 
+            {/* Marco interior tipo carta */}
+            <div className="flex flex-col flex-1 rounded-xl bg-[#e7d7b1] p-2.5 border border-amber-950/70 shadow-inner">
+                {/* Barra superior del remitente) */}
+                <div className="
+                    flex items-center justify-between gap-2
+                    px-2.5 py-1.5 mb-2
+                    rounded-md
+                    bg-gradient-to-r from-amber-100 via-[#f6ebd2] to-amber-100
+                    border-2 border-amber-900/70
+                    shadow-sm
+                ">
+                    <span className="font-title text-sm font-bold tracking-wide text-stone-900 truncate">
+                        {remitenteNombre}
+                    </span>
+
+                </div>
+
+                {/* Ilustración principal */}
+                <div className="
+                    relative
+                    h-44
+                    w-full
+                    rounded-md
+                    overflow-hidden
+                    border-2
+                    border-amber-900/80
+                    bg-stone-800
+                    shadow-[inset_0_2px_6px_rgba(0,0,0,0.65)]
+                    mb-2
+                ">
+                    <img
+                        src={imagenCarta}
                         alt="Ilustración de la carta"
                         className="w-full h-full object-cover"
                         onError={(e) => {
-                            // En caso de URL rota o error de red, cae al placeholder de resguardo
-                            (e.target as HTMLImageElement).src = "https://placehold.co/400x200/d97706/fff?text=Juegoteka";
+                            (e.target as HTMLImageElement).src =
+                                "https://placehold.co/400x260/292524/fbbf24?text=Juegoteka";
                         }}
                     />
                 </div>
 
-                <p className="text-xs font-semibold uppercase text-amber-700 tracking-wider mb-1">
-                    {mensaje.tipo}
-                </p>
+                {/* Type Line (Barra intermedia con tipo y fecha/timestamp) */}
+                <div className="
+                    flex items-center justify-between
+                    px-2.5 py-1 mb-2
+                    rounded
+                    bg-gradient-to-r from-stone-800 via-stone-700 to-stone-800
+                    border border-amber-500/50
+                    text-[11px] font-medium text-amber-200/90
+                ">
+                    <span className="uppercase tracking-wider text-[10px] text-amber-400 font-semibold">
+                        {etiquetaTipo}
+                    </span>
+                    <time dateTime={mensaje.createdAt} className="tabular-nums">
+                        {fechaFormateada}
+                    </time>
+                </div>
 
-                <h2 className="font-title text-2xl mb-3 text-amber-950">
-                    Carta
-                </h2>
+                {/* Text Box (Caja de texto / reglas de la carta) */}
+                {/* Text Box (Caja de texto / reglas de la carta) */}
+<div className="
+    min-h-28
+    max-h-28
+    overflow-y-auto
+    overscroll-contain
+    rounded-md
+    border-2
+    border-amber-900/50
+    bg-gradient-to-b from-[#fbf3e0] to-[#efe0be]
+    p-3
+    mb-2.5
+    shadow-[inset_0_1px_4px_rgba(120,53,15,0.2)]
+">
+    <p className="
+        text-xs
+        sm:text-sm
+        leading-relaxed
+        text-stone-900
+        whitespace-pre-line
+    ">
+        {mensaje.contenido}
+    </p>
+</div>
 
-                <p className="mb-6 text-stone-800 leading-relaxed whitespace-pre-line text-sm">
-                    {mensaje.contenido}
-                </p>
-            </div>
+                {/* Footer / Acciones */}
+                <div className="
+                    flex items-center justify-between gap-2
+                    pt-2
+                    border-t border-amber-900/25
+                ">
+                    <Button onClick={manejarAccionPrincipal}>
+                        {"↩"}
+                    </Button>
 
-            <div className="flex gap-3 justify-between pt-3 border-t border-amber-200/80">
-                <Button onClick={manejarAccionPrincipal}>
-                    {"\u{270D}"}
-                </Button>
-
-                <Button onClick={() => onDelete(mensaje._id)}>
-                    {"\u{1F5D1}"}
-                </Button>
+                    <Button onClick={() => onDelete(mensaje._id)}>
+                        {"\u{1F5D1}"}
+                    </Button>
+                </div>
             </div>
         </article>
     );

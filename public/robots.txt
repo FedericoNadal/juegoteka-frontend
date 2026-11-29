@@ -1,0 +1,3 @@
+# Juegotekas - Comunidad y juegos de mesa
+User-agent: *
+Allow: /

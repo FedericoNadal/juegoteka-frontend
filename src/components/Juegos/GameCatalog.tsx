@@ -1,22 +1,17 @@
+
 import { useEffect, useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import GameCard from "../ui/GameCard";
-
 import type { Juego } from "../../types/juego";
-
-import {
-    obtenerJuegos,
-    agregarAMisJuegos
-} from "../../services/juegoService";
-
+import {obtenerJuegos, agregarAMisJuegos} from "../../services/juegoService";
 import { obtenerMisJuegos } from "../../services/usuarioService";
-
 import { useAuth } from "../../hooks/useAuth";
+import Spinner from "../ui/Spinner";
 
 
 function GameCatalog() {
 
-    const { token, isAuthenticated } = useAuth();
+   const { token, isAuthenticated, usuario } = useAuth();
 
     const [juegos, setJuegos] = useState<Juego[]>([]);
 
@@ -28,6 +23,7 @@ function GameCatalog() {
 
     const [error, setError] = useState<string | null>(null);
 
+    const navigate = useNavigate();
 
     useEffect(() => {
 
@@ -42,7 +38,7 @@ function GameCatalog() {
 
                 let idsMisJuegos: string[] = [];
 
-                if (isAuthenticated && token) {
+                if (isAuthenticated && token && usuario?.rol !== "administrador") {
 
                     const misJuegos = await obtenerMisJuegos(token);
 
@@ -53,6 +49,9 @@ function GameCatalog() {
                 }
 
                 // Mezclamos el catálogo una sola vez.
+                // Algoritmo Fisher-Yates,
+                // evita repeticiones por que cada intercambio modifica el array inmediatamente. No estamos copiando un elemento a otra posición: estamos intercambiando dos elementos.
+
                 const mezclados = [...datos];
 
                 for (let i = mezclados.length - 1; i > 0; i--) {
@@ -116,20 +115,27 @@ function GameCatalog() {
 
     const juegosFiltrados = juegos.filter((juego) => {
 
+         // El catálogo solo ofrece juegos activos.
+        const estaActivo = juego.estado === "activo";
+
         const yaLoTengo = misJuegosIds.includes(juego._id);
 
         const coincideBusqueda = juego.titulo
             .toLowerCase()
             .includes(busqueda.trim().toLowerCase());
 
-        return !yaLoTengo && coincideBusqueda;
+        return estaActivo &&!yaLoTengo && coincideBusqueda;
 
     });
 
 
-    if (isLoading) {
-        return <p>Cargando juegos...</p>;
-    }
+   if (isLoading) {
+    return (
+        <div className="flex justify-center py-12">
+            <Spinner size="lg" label="Cargando juegos..." />
+        </div>
+    );
+}
 
 
     if (error) {
@@ -184,10 +190,23 @@ function GameCatalog() {
                             <GameCard
                                 titulo={juego.titulo}
                                 imagen={juego.imagen}
-                                jugadores={`${juego.cantJugadoresMin}-${juego.cantJugadoresMax}`}
-                                duracion={`${juego.tiempoEstimado} min`}
-                            />
 
+                            // jugadores={`${juego.cantJugadoresMin}-${juego.cantJugadoresMax}`} */>
+                            //   duracion={`${juego.tiempoEstimado} min`}
+                            ></GameCard>
+
+                            <button
+                                type="button"
+                                onClick={() => navigate(`/juegos/${juego._id}`)}
+                                className="
+                                 w-full mt-2 px-3 py-2
+                                 text-sm border border-amber-800
+                                 text-amber-900 rounded
+                                 hover:bg-amber-100
+                                 "
+                            >
+                                REGLAMENTO
+                            </button>
                             {isAuthenticated && (
                                 <button
                                     type="button"
