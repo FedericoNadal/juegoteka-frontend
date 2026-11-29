@@ -213,6 +213,7 @@ useEffect(() => {
 
 
                 <JornadaOffCanvas
+                    key={jornadaSeleccionada?._id}
                     jornada={jornadaSeleccionada}
                     onClose={() =>
                         setJornadaSeleccionada(null)

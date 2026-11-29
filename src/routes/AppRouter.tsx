@@ -11,21 +11,23 @@ import Admin from "../pages/Admin/Admin";
 
 function AppRouter() {
   return (
-     //<BrowserRouter> //se usa temporalmente el hashrout para visualizar maquetado en githubpages Es una solución práctica para hosting estático.
-<HashRouter>
+    //<BrowserRouter> //se usa temporalmente el hashrout para visualizar maquetado en githubpages Es una solución práctica para hosting estático.
+    <HashRouter>
 
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/estudio" element={<Estudio />} />
           <Route path="/juegos/:id" element={<DetalleJuego />} />
-          <Route element={<AdminRoute />} />
-          <Route path="/admin" element={<Admin />} />
+
+          <Route element={<AdminRoute />}>
+            <Route path="/admin" element={<Admin />} />
+          </Route>
         </Route>
       </Routes>
 
-</HashRouter>
-//</BrowserRouter>
+    </HashRouter>
+    //</BrowserRouter>
   );
 }
 

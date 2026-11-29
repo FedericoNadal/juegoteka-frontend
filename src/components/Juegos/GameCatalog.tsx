@@ -101,7 +101,7 @@ function GameCatalog() {
                 idJuego
             ]);
 
-            alert("Juego agregado a Mis Juegos");
+            alert("Juego agregado a Mis Juegos. Encontralo en tu Estudio");
 
         } catch (error) {
 

@@ -12,7 +12,7 @@ import { useAuth } from "../hooks/useAuth";
  *
  *  - Header superior.
  *  - Contenido principal.
- *  - Barra de navegación inferior.
+ *
  *
  * El único elemento que realiza scroll es el contenido
  * central (<Outlet />), permitiendo mantener siempre

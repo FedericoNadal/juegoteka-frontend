@@ -67,13 +67,12 @@ function JornadaOffCanvas({
     const [juegoSeleccionadoId, setJuegoSeleccionadoId] =
         useState<string>("");
 
-    useEffect(() => {
-        const primerJuego =
-            jornada?.juegosDisponibles[0]?.id ?? "";
+    const primerJuegoId = jornada?.juegosDisponibles[0]?.id ?? "";
 
-        setJuegoSeleccionadoId(primerJuego);
-        setJuegoTorneoId(primerJuego);
-    }, [jornada]);
+    useEffect(() => {
+        setJuegoSeleccionadoId(primerJuegoId);
+        setJuegoTorneoId(primerJuegoId);
+    }, [primerJuegoId]);
 
     // Si no hay jornada seleccionada, no mostramos nada
     if (!jornada) {
@@ -352,7 +351,7 @@ function JornadaOffCanvas({
         }
     };
 
-       ///////////////////////
+    ///////////////////////
     const handleInscribirseEnTorneo = async (idEncuentro: string) => {
         if (!token || !usuario) return;
 
@@ -444,10 +443,10 @@ function JornadaOffCanvas({
 
                 {/* Encabezado */}
                 <div className="flex justify-between items-start mb-6">
-                   
-                   
+
+
                     <div>
-                       
+
                         <p className="text-sm text-stone-500">
                             Jornada
                         </p>
@@ -476,17 +475,17 @@ function JornadaOffCanvas({
                         hover:text-stone-900
                         transition-colors
                             "
-                        >
+                    >
                         ×
                     </button>
-                   
-                    </div>
-                    {error && (
-                        <p className="mt-4 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
-                            {error}
-                        </p>
-                    )}
-                
+
+                </div>
+                {error && (
+                    <p className="mt-4 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
+                        {error}
+                    </p>
+                )}
+
                 <JornadaInfo
                     jornada={jornada}
                     esJugador={!!esJugador}

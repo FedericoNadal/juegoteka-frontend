@@ -2,326 +2,59 @@
 
 ## Objetivo
 
-Desarrollar un MVP funcional de Juegoteka que permita conectar jugadores, juegotekas y administradores mediante una plataforma web para la organización de comunidades y encuentros de juegos de mesa.
+Desarrollar un MVP funcional de Juegoteka que conecte jugadores, juegotekas y administradores para organizar comunidades y encuentros de juegos de mesa. El objetivo académico es llegar a la defensa con un sistema completo, estable y de arquitectura explicable.
 
-El objetivo académico es llegar a la defensa con un sistema completo, estable y cuya arquitectura pueda explicarse claramente.
+*Última actualización: noviembre de 2026.*
 
 ---
-
-# Estado actual
 
 ## Finalizado
 
-### Infraestructura
+### Infraestructura y diseño
+- [x] Proyecto con Vite + React + TypeScript y Tailwind CSS 4
+- [x] Estructura por responsabilidad (pages, components, services, types…)
+- [x] Layout principal responsive y componentes UI reutilizables
+- [x] Identidad visual basada en juegos de mesa (mobile first)
 
-- [x] Configuración del proyecto con Vite + React + TypeScript.
-- [x] Configuración de Tailwind CSS.
-- [x] Estructura inicial del proyecto.
-- [x] Layout principal.
-- [x] Navegación responsive.
-- [x] Componentes UI reutilizables.
+### Autenticación y perfil
+- [x] Registro, login con JWT y cierre de sesión
+- [x] `AuthContext` y hook `useAuth`, con persistencia y restauración de sesión
+- [x] Edición de perfil y cambio de contraseña
+- [x] Selección de ubicación en mapa (`LocationPicker`)
 
-### Diseño
+### Juegos
+- [x] Catálogo y detalle de juegos
+- [x] Carga y edición de juegos con imagen (Cloudinary)
+- [x] Mazo personal: agregar y quitar juegos de `misJuegos`
 
-- [x] Identidad visual inicial.
-- [x] Maquetado de las pantallas principales.
-- [x] Arquitectura basada en componentes.
-
-### Backend
-
-- [x] API REST funcional.
-- [x] MongoDB local para desarrollo.
-- [x] Comunicación Frontend → Backend.
-- [x] Login mediante JWT.
-
----
-
-# Próximos Issues
-
----
-
-## Issue 1
-### Integración completa de autenticación
-
-Objetivo:
-
-Completar el flujo de autenticación iniciado.
-
-### Tareas
-
-- [x] Persistir JWT en localStorage.
-- [x] Restaurar sesión.
-- [x] Logout.
-- [x] Mostrar usuario autenticado.
-- [ ] Cerrar automáticamente AuthOffCanvas.
-- [x] Manejo de expiración del token.
-- [x] Enviar Authorization Bearer automáticamente.
-
-Entrega esperada:
-
-Sistema completo de autenticación reutilizable.
-
----
-
-## Issue 2
-### Perfil del jugador
-
-Objetivo:
-
-Conectar la pantalla Perfil con la API.
-
-### Tareas
-
-- [x] Obtener usuario autenticado.
-- [x] Mostrar datos reales.
-- [x] Editar perfil.
-- [x] Actualizar información.
-- [ ] Mostrar estadísticas.
-
-Entrega:
-
-Perfil completamente funcional.
-
----
-
-## Issue 3
-### Home y catálogo de juegos
-
-Objetivo:
-
-Consumir los endpoints de Juegos.
-
-### Tareas
-
-- [x] Listar juegos.
-- [ ] Mostrar detalle.
-- [ ] Buscar juegos.
-- [ ] Filtrar.
-- [ ] Componentes reutilizables.
-
-Entrega:
-
-Exploración completa del catálogo.
-
----
-
-## Issue 4
-### Mapa de juegotekas
-
-Objetivo:
-
-Conectar React Leaflet con la API.
-
-### Tareas
-
-- [X] Obtener juegotekas.
-- [X] Mostrar marcadores.
-- [ ] Popup con información.
-- [ ] Navegar al perfil.
-
-Entrega:
-
-Mapa completamente funcional.
-
----
-
-## Issue 5
-### Mazo (mensajes)
-
-Objetivo:
-
-Implementar el sistema de mensajes.
-
-### Tareas
-
-- [x] Obtener mensajes.
-- [x] Mostrar cartas.
-- [ ] Marcar como leído.
-- [x] Navegar desde mensajes.
-
-Entrega:
-
-Mazo conectado al backend.
-
----
-
-## Issue 6
-### Libreta y desafíos
-
-Objetivo:
-
-Implementar la interacción entre jugadores.
-
-### Tareas
-
-- [ ] Mostrar contactos.
-- [x] Enviar desafío.
-- [x] Recibir desafío.
-- [x] Aceptar desafío.
-- [x] Rechazar desafío.
-
-Entrega:
-
-Sistema de desafíos funcional.
-
----
-
-## Issue 7
 ### Jornadas y encuentros
+- [x] Mapa de juegotekas y calendario de jornadas
+- [x] Crear, consultar, cancelar jornadas e inscribirse
+- [x] Desafíos entre jugadores y torneos, con inscripción y cancelación
 
-Objetivo:
+### Mensajería
+- [x] Mazo de mensajes recibidos, editor de cartas y eliminación
 
-Implementar las funcionalidades exclusivas de las Juegotekas.
+### Administración
+- [x] Consola `/admin` con gestión de juegos, usuarios y jornadas
 
-### Tareas
-
-- [x] Crear jornada.
-- [x] Editar jornada.
-- [x] Eliminar jornada.
-- [x] Gestionar participantes.
-- [x] Consultar encuentros.
-
-Entrega:
-
-Gestión completa de jornadas.
+### Despliegue
+- [x] Frontend en Firebase Hosting y backend desplegado, con variables de entorno por ambiente
 
 ---
 
-## Issue 8
-### Consola de administración
+## En curso: preparación de la defensa
 
-Objetivo:
+- [x] README y documentación actualizados
+- [ ] Presentación con stack, diagramas UML y conceptos de React
+- [ ] Ensayo de la demostración en vivo con dispositivos móviles
 
-Implementar herramientas administrativas.
+## Próximas etapas (post-MVP)
 
-### Tareas
-
-- [ ] Gestión de usuarios.
-- [ ] Gestión de juegos.
-- [ ] Gestión de juegotekas.
-- [ ] Gestión de jornadas.
-- [ ] Moderación de mensajes.
-
-Entrega:
-
-Panel administrativo funcional.
-
----
-
-## Issue 9
-### Pulido final
-
-Objetivo:
-
-Preparar el proyecto para la entrega.
-
-### Tareas
-
-- [ ] Responsive final.
-- [ ] Corrección de errores.
-- [ ] Optimización visual.
-- [ ] Documentación.
-- [ ] Revisión de código.
-- [ ] Preparación de defensa.
-
-Entrega:
-
-Versión candidata para la entrega.
-
----
-
-# Cronograma
-
-## Agosto
-
-### Semana 1
-
-- Issue 1
-- Issue 2
-
----
-
-### Semana 2
-
-- Issue 3
-- Issue 4
-
----
-
-### Semana 3
-
-- Issue 5
-- Issue 6
-
----
-
-### Semana 4
-
-- Issue 7
-
----
-
-## Septiembre
-
-### Semana 1
-
-- Issue 8
-
----
-
-### Semana 2
-
-- Issue 9
-
----
-
-### Semana 3
-
-Correcciones finales.
-
----
-
-### Semana 4
-
-Preparación de la defensa.
-
-- repaso de arquitectura
-- pruebas funcionales
-- limpieza del repositorio
-- documentación definitiva
-
----
-
-# Hitos
-
-## MVP
-
-✔ Autenticación
-
-✔ Perfil
-
-✔ Juegos
-
-✔ Mapa
-
-✔ Mensajes
-
----
-
-## Beta
-
-✔ Desafíos
-
-✔ Jornadas
-
----
-
-## Release Candidate
-
-✔ Administración
-
-✔ Responsive
-
-✔ Documentación
-
-✔ Defensa
+- [x] Proteger la ruta `/admin` también en el front
+- [ ] Manejo de expiración del JWT (refresh token)
+- [ ] Estadísticas reales del jugador y de participación
+- [ ] Notificaciones y anuncios de las juegotekas
+- [ ] Moderación de contenido
+- [ ] Tests automatizados
+- [ ] Refactor de componentes grandes (por ejemplo, extraer hooks propios para las acciones de `JornadaOffCanvas`)
